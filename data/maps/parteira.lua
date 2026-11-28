@@ -1,0 +1,31 @@
+-- Parteira | Casa da Parteira, abandonada
+return {
+  legend = {
+    ["#"] = { solid = true, color = { 0.0392, 0.0392, 0.0471 }, tile = { "tiles_parteira", 2 } },
+    ["."] = { solid = false, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 1 } },
+    ["P"] = { solid = false, color = { 0.4196, 0.0627, 0.0627 }, tile = { "tiles_parteira", 3 }, door = { to = "praca", tx = 30, ty = 2 } },
+    ["B"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 4 } },
+    ["C"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 5 } },
+    ["l"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 6 } },
+    ["S"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 7 } },
+    ["H"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 8 } },
+    ["f"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_parteira", 9 } },
+  },
+  spawn = { tx = 10, ty = 10 },
+  tiles = {
+    "####################",
+    "#..................#",
+    "#..................#",
+    "#..BBBBB....CCCC...#",
+    "#..BBBBB....CCCC...#",
+    "#..BBBBB....CCCC...#",
+    "#..................#",
+    "#.##.....l......##.#",
+    "#.##............##.#",
+    "#....S........H....#",
+    "#..................#",
+    "#..........f.......#",
+    "#..................#",
+    "##########P#########",
+  },
+}
