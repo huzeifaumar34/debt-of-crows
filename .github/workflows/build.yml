@@ -20,8 +20,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: love2d/love-android
-          submodules: recursive
+          fetch-depth: 0
+          fetch-tags: true
           path: love-android
+
+      - name: Fixar love-android na versao 11.x (a branch principal e o LOVE 12)
+        run: |
+          cd love-android
+          git tag -l | sort -V | tail -15
+          TAG=$(git tag -l '11.*' | sort -V | tail -1)
+          echo "Usando tag: $TAG"
+          test -n "$TAG"
+          git checkout "$TAG"
+          git submodule update --init --recursive
 
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
