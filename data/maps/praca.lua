@@ -1,0 +1,27 @@
+-- Praca: area central (mapa maior que a tela, testa a camera)
+local rows = {}
+local W, H = 40, 24
+for y = 1, H do
+  local r = {}
+  for x = 1, W do
+    local edge = x == 1 or x == W or y == 1 or y == H
+    r[x] = edge and "#" or "."
+  end
+  rows[y] = r
+end
+-- porta da casa de Elda no topo, no meio (colunas 19-20)
+rows[1][19], rows[1][20] = "C", "C"
+-- alguns obstaculos de teste
+for x = 8, 13 do rows[8][x] = "#" end
+for y = 12, 17 do rows[y][28] = "#" end
+for y = 1, H do rows[y] = table.concat(rows[y]) end
+
+return {
+  legend = {
+    ["#"] = { solid = true,  color = { 0.18, 0.18, 0.2 } },
+    ["."] = { solid = false, color = { 0.22, 0.22, 0.24 } },
+    ["C"] = { solid = false, color = { 0.45, 0.1, 0.1 }, door = { to = "casa", tx = 9, ty = 9 } },
+  },
+  spawn = { tx = 19, ty = 12 },
+  tiles = rows,
+}
