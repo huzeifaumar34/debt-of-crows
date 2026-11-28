@@ -1,6 +1,10 @@
 name: Build APK
 on: [push, workflow_dispatch]
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -22,6 +26,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
       - name: Embutir jogo e compilar
         run: |
           mkdir -p love-android/app/src/embed/assets
@@ -29,7 +37,7 @@ jobs:
           cd love-android
           chmod +x gradlew
           ./gradlew assembleEmbedNoRecordDebug \
-            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g" \
+            -Dorg.gradle.jvmargs="-Xmx8g -XX:MaxMetaspaceSize=1g" \
             -Papp.ndk_abi_filters=armeabi-v7a,arm64-v8a \
             --no-daemon
 
