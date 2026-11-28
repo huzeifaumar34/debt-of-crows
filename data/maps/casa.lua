@@ -1,9 +1,9 @@
 -- Casa da Elda (abrigo, save)
 return {
   legend = {
-    ["#"] = { solid = true,  color = { 0.18, 0.18, 0.2 } },
-    ["."] = { solid = false, color = { 0.28, 0.24, 0.22 } },
-    ["P"] = { solid = false, color = { 0.45, 0.1, 0.1 }, door = { to = "praca", tx = 19, ty = 2 } },
+    ["#"] = { solid = true,  color = { 0.18, 0.18, 0.2 }, tile = { "tiles_casa", 1 } },
+    ["."] = { solid = false, color = { 0.28, 0.24, 0.22 }, tile = { "tiles_casa", 2 } },
+    ["P"] = { solid = false, color = { 0.45, 0.1, 0.1 }, tile = { "tiles_casa", 3 }, door = { to = "praca", tx = 19, ty = 2 } },
   },
   spawn = { tx = 9, ty = 5 },
   tiles = {

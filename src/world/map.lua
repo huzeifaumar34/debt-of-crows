@@ -1,4 +1,5 @@
 -- Mapa em grid de texto (tiles 16x16). Dados em data/maps/<nome>.lua
+local assets = require("src.core.assets")
 local M = { TILE = 16 }
 
 function M.load(name)
@@ -43,9 +44,21 @@ function M.draw(map, camX, camY, viewW, viewH)
   for ty = math.max(0, ty0), math.min(map.h - 1, ty1) do
     for tx = math.max(0, tx0), math.min(map.w - 1, tx1) do
       local l = map.data.legend[M.charAt(map, tx, ty)]
-      if l and l.color then
-        lg.setColor(l.color)
-        lg.rectangle("fill", tx * T, ty * T, T, T)
+      if l then
+        local drawn = false
+        if l.tile then
+          local img = assets.image(l.tile[1])
+          local q = assets.quad(l.tile[1], l.tile[2], 1, T, T)
+          if img and q then
+            lg.setColor(1, 1, 1)
+            lg.draw(img, q, tx * T, ty * T)
+            drawn = true
+          end
+        end
+        if not drawn and l.color then
+          lg.setColor(l.color)
+          lg.rectangle("fill", tx * T, ty * T, T, T)
+        end
       end
     end
   end

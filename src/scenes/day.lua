@@ -3,11 +3,13 @@ local input = require("src.core.input")
 local screen = require("src.core.screen")
 local map = require("src.world.map")
 local camera = require("src.world.camera")
+local assets = require("src.core.assets")
 
 local M = {}
 local T = map.TILE
 local p = { x = 0, y = 0, w = 10, h = 10, speed = 70 }
 local cur
+local anim = { dir = 1, t = 0, frame = 1 } -- dir: 1 baixo, 2 cima, 3 esquerda, 4 direita
 
 local function enterArea(name, tx, ty)
   cur = map.load(name)
@@ -28,6 +30,18 @@ function M.update(dt)
   move(ax * p.speed * dt, 0)
   move(0, ay * p.speed * dt)
 
+  if ax ~= 0 or ay ~= 0 then
+    if math.abs(ax) > math.abs(ay) then
+      anim.dir = ax < 0 and 3 or 4
+    else
+      anim.dir = ay < 0 and 2 or 1
+    end
+    anim.t = anim.t + dt
+    anim.frame = math.floor(anim.t / 0.15) % 4 + 1
+  else
+    anim.t, anim.frame = 0, 1
+  end
+
   -- tile do centro do jogador: porta?
   local tx = math.floor((p.x + p.w / 2) / T)
   local ty = math.floor((p.y + p.h / 2) / T)
@@ -41,8 +55,16 @@ function M.draw()
   local lg = love.graphics
   camera.apply()
   map.draw(cur, camera.x, camera.y, screen.w, screen.h)
-  lg.setColor(0.8, 0.1, 0.1)
-  lg.rectangle("fill", math.floor(p.x), math.floor(p.y), p.w, p.h)
+  local img = assets.image("elda")
+  local q = assets.quad("elda", anim.frame, anim.dir, 16, 24)
+  if img and q then
+    lg.setColor(1, 1, 1)
+    -- pes do sprite alinhados com a base da caixa de colisao
+    lg.draw(img, q, math.floor(p.x + p.w / 2 - 8), math.floor(p.y + p.h - 22))
+  else
+    lg.setColor(0.8, 0.1, 0.1)
+    lg.rectangle("fill", math.floor(p.x), math.floor(p.y), p.w, p.h)
+  end
   camera.reset()
 
   local j = input.joy

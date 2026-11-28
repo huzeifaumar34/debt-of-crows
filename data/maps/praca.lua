@@ -11,6 +11,8 @@ for y = 1, H do
 end
 -- porta da casa de Elda no topo, no meio (colunas 19-20)
 rows[1][19], rows[1][20] = "C", "C"
+-- poco no centro-norte
+rows[7][20] = "W"
 -- alguns obstaculos de teste
 for x = 8, 13 do rows[8][x] = "#" end
 for y = 12, 17 do rows[y][28] = "#" end
@@ -18,9 +20,10 @@ for y = 1, H do rows[y] = table.concat(rows[y]) end
 
 return {
   legend = {
-    ["#"] = { solid = true,  color = { 0.18, 0.18, 0.2 } },
-    ["."] = { solid = false, color = { 0.22, 0.22, 0.24 } },
-    ["C"] = { solid = false, color = { 0.45, 0.1, 0.1 }, door = { to = "casa", tx = 9, ty = 9 } },
+    ["#"] = { solid = true,  color = { 0.18, 0.18, 0.2 }, tile = { "tiles_praca", 2 } },
+    ["W"] = { solid = true,  color = { 0.3, 0.3, 0.35 }, tile = { "tiles_praca", 4 } },
+    ["."] = { solid = false, color = { 0.22, 0.22, 0.24 }, tile = { "tiles_praca", 1 } },
+    ["C"] = { solid = false, color = { 0.45, 0.1, 0.1 }, tile = { "tiles_praca", 3 }, door = { to = "casa", tx = 9, ty = 9 } },
   },
   spawn = { tx = 19, ty = 12 },
   tiles = rows,
