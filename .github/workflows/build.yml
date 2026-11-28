@@ -28,9 +28,31 @@ jobs:
           cp game.love love-android/app/src/embed/assets/game.love
           cd love-android
           chmod +x gradlew
-          ./gradlew assembleEmbedNoRecordDebug
+          ./gradlew assembleEmbedNoRecordDebug \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g" \
+            -Papp.ndk_abi_filters=armeabi-v7a,arm64-v8a \
+            --no-daemon
+
+      - name: Assinar APK com a keystore fixa
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/crows.keystore"
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          mkdir -p signed
+          for f in $(find love-android/app/build/outputs/apk -name '*.apk'); do
+            "$APKSIGNER" sign --ks "$RUNNER_TEMP/crows.keystore" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
+              --out "signed/debt-of-crows.apk" "$f"
+            "$APKSIGNER" verify --print-certs signed/debt-of-crows.apk | head -3
+            unzip -l signed/debt-of-crows.apk | grep -o 'lib/[^/]*/' | sort -u
+          done
+          rm -f "$RUNNER_TEMP/crows.keystore"
 
       - uses: actions/upload-artifact@v4
         with:
           name: debt-of-crows-apk
-          path: love-android/app/build/outputs/apk/**/*.apk
+          path: signed/debt-of-crows.apk
