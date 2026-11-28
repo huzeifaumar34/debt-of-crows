@@ -1,0 +1,58 @@
+return {
+  corda = {
+    name = "Corda",
+    icon = "item_corda",
+    desc = "Corda grossa, ainda húmida do rio. As fibras guardam lama da margem.",
+    found_in = "moinho",
+    how = "Apanha o rolo junto à roda do moinho.",
+  },
+  diario_moleiro = {
+    name = "Diário do Moleiro",
+    icon = "item_diario",
+    desc = "Um diário encharcado. A última página fala de uma visita de Aldous.",
+    found_in = "moinho",
+    how = "Examina a mesa junto à parede interior do moinho.",
+  },
+  carta_parteira = {
+    name = "Carta da Parteira",
+    icon = "item_carta",
+    desc = "Uma carta guardada. Regista que a febre começou antes da chegada da parteira.",
+    found_in = "parteira",
+    how = "Retira a carta da mesa, na casa abandonada.",
+  },
+  brinquedo_crianca = {
+    name = "Brinquedo da Criança",
+    icon = "item_brinquedo",
+    desc = "Um pequeno brinquedo de madeira, marcado com a inicial T.",
+    found_in = "floresta",
+    how = "Procura junto ao toco, na borda da floresta; leva-o a Tobin na Praça.",
+  },
+  martelo = {
+    name = "Martelo do Ferreiro",
+    icon = "item_martelo",
+    desc = "O martelo roubado. O cabo tem as marcas da mão do seu dono.",
+    found_in = "igreja",
+    how = "Recolhe o martelo escondido na parede lateral do altar.",
+  },
+  pagina_pacto_1 = {
+    name = "Primeira Página do Pacto",
+    icon = "item_pagina",
+    desc = "A primeira página descreve a primeira oferta feita para selar o pacto.",
+    found_in = "igreja",
+    how = "Retira-a do nicho junto ao altar.",
+  },
+  pagina_pacto_2 = {
+    name = "Segunda Página do Pacto",
+    icon = "item_pagina",
+    desc = "A segunda página regista os nomes entregues à floresta.",
+    found_in = "floresta",
+    how = "Encontra-a dentro do tronco oco, entre as raízes.",
+  },
+  pagina_pacto_3 = {
+    name = "Terceira Página do Pacto",
+    icon = "item_pagina",
+    desc = "A última página revela o preço que a família de Elda aceitou pagar.",
+    found_in = "poco",
+    how = "Procura no pedestal atrás das raízes, junto à pedra do pacto.",
+  },
+}
