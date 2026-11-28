@@ -54,7 +54,7 @@ O documento-base diz que uma resposta errada gasta uma vela e que, sem velas, o 
 4. **Localização de Nell e Tobin:** ambos ficam narrativamente na Praça, para não exigir uma área nova.
 5. **Entrega do brinquedo:** a entrega a Tobin consome o item e regista crianca_lembrada; o confronto verifica a pista, não a posse do brinquedo.
 6. **Prova do Moleiro:** recolher diário e corda não deve, por si só, atribuir prova_moleiro; a lógica de interação deve criar a pista derivada quando Elda cruza os dois elementos.
-7. **Viúva:** nome_gravado só é registada depois da ação de gravar Elias na pedra, não ao ler o nome.
+7. **Viúva:** nome_gravado só é registado depois da ação de gravar Elias na pedra, não ao ler o nome.
 8. **Fundador:** todos os corvos batem à porta, mas o confronto aponta para o Poço. Se a cena final exigir presença física no Poço, precisa de transição noturna sem gastar um período diário extra.
 9. **Poço da Praça e área poco:** o tile W de praca.lua é um poço visual da Praça; a pedra ritual e a gravação pertencem ao mapa separado data/maps/poco.lua. praca.lua não foi alterado.
 10. **Objetos dos mapas:** caracteres especiais e descrições em data/clues.lua estão preparados; deteção de interação, recolha, esconderijo e atribuição de pistas ainda precisam de lógica em src/, fora desta tarefa.

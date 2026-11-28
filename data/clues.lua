@@ -202,7 +202,7 @@ return {
     source = "Poço: examinar a água escura.",
   },
   obj_poco_pedra = {
-    text = "A pedra do pacto tem sete sulcos. Um deles ainda conserva o pà de uma inscrição antiga.",
+    text = "A pedra do pacto tem sete sulcos. Um deles ainda conserva o pó de uma inscrição antiga.",
     day_available = 6,
     source = "Poço: examinar a pedra do pacto.",
   },
