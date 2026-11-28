@@ -7,7 +7,7 @@ return {
     },
     ["repeat"] = {
       { speaker = "Aldous", text = "Outra vez o afogado?" },
-      { speaker = "Aldous", text = "A memoria também sabe mentir." },
+      { speaker = "Aldous", text = "A memória também sabe mentir." },
     },
     after_clue_diario = {
       { speaker = "Aldous", text = "Leste o diário. Devia ficar fechado." },
