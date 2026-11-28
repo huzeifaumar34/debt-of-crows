@@ -1,0 +1,36 @@
+name: Build APK
+on: [push, workflow_dispatch]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: game }
+
+      - name: Empacotar .love
+        run: |
+          cd game
+          zip -9 -r ../game.love . -x ".git/*" ".github/*" "*.md"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: love2d/love-android
+          submodules: recursive
+          path: love-android
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+
+      - name: Embutir jogo e compilar
+        run: |
+          mkdir -p love-android/app/src/embed/assets
+          cp game.love love-android/app/src/embed/assets/game.love
+          cd love-android
+          chmod +x gradlew
+          ./gradlew assembleEmbedNoRecordDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debt-of-crows-apk
+          path: love-android/app/build/outputs/apk/**/*.apk
