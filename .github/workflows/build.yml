@@ -34,6 +34,19 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('love-android/**/*.gradle*', 'love-android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
+      - name: Forcar orientacao horizontal
+        run: |
+          python3 - <<'PY'
+          import re
+          p = "love-android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          print("activities:", s.count("<activity"))
+          s = re.sub(r'\s*android:screenOrientation="[^"]*"', "", s)
+          s = s.replace("<activity", '<activity android:screenOrientation="sensorLandscape"', 1)
+          open(p, "w").write(s)
+          PY
+          grep -n "screenOrientation" love-android/app/src/main/AndroidManifest.xml
+
       - name: Embutir jogo e compilar
         run: |
           mkdir -p love-android/app/src/embed/assets
