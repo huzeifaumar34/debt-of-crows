@@ -1,0 +1,31 @@
+-- Ferraria | Ferraria
+return {
+  legend = {
+    ["#"] = { solid = true, color = { 0.0392, 0.0392, 0.0471 }, tile = { "tiles_ferraria", 2 } },
+    ["."] = { solid = false, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 1 } },
+    ["P"] = { solid = false, color = { 0.4196, 0.0627, 0.0627 }, tile = { "tiles_ferraria", 3 }, door = { to = "praca", tx = 37, ty = 11 } },
+    ["F"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 4 } },
+    ["A"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 5 } },
+    ["C"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 6 } },
+    ["o"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 7 } },
+    ["h"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 8 } },
+    ["t"] = { solid = true, color = { 0.1804, 0.1804, 0.2118 }, tile = { "tiles_ferraria", 9 } },
+  },
+  spawn = { tx = 3, ty = 7 },
+  tiles = {
+    "######################",
+    "#....................#",
+    "#....................#",
+    "#...FFFFF......CC....#",
+    "#...FFFFF......CC..#.#",
+    "#...FFFFF..A.......#.#",
+    "#..................#.#",
+    "P..................#.#",
+    "#..##................#",
+    "#..##......o.....h...#",
+    "#.....t..............#",
+    "#....................#",
+    "#....................#",
+    "######################",
+  },
+}

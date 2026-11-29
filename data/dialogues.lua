@@ -31,4 +31,132 @@ return {
       { speaker = "O Moleiro", text = "Uma vela apaga-se. A dívida fica." },
     },
   },
+
+  nell = {
+    first = {
+      { speaker = "Nell", text = "A vila precisava de uma culpada." },
+      { speaker = "Elda", text = "E a Parteira serviu-lhes." },
+      { speaker = "Nell", text = "Há uma carta na casa vazia." },
+    },
+    ["repeat"] = {
+      { speaker = "Nell", text = "Ainda ouço a porta a fechar-se." },
+      { speaker = "Nell", text = "A carta não foi queimada." },
+    },
+    after_clue_carta_parteira = {
+      { speaker = "Nell", text = "A febre chegou antes dela." },
+      { speaker = "Nell", text = "A carta devia ter limpado o nome." },
+      { speaker = "Elda", text = "Mas a vila escolheu esquecer." },
+    },
+  },
+
+  tobin = {
+    first = {
+      { speaker = "Tobin", text = "A minha irmã gostava de madeira." },
+      { speaker = "Elda", text = "Ainda te lembras dela?" },
+      { speaker = "Tobin", text = "Lembro-me do que não fiz." },
+    },
+    ["repeat"] = {
+      { speaker = "Tobin", text = "A floresta não devolve ninguém." },
+      { speaker = "Tobin", text = "Não me peças para esquecer." },
+    },
+    after_clue_brinquedo_crianca = {
+      { speaker = "Tobin", text = "Fui eu que a deixei na mata." },
+      { speaker = "Tobin", text = "A fome não me absolve." },
+      { speaker = "Elda", text = "Diz o nome dela. Guarda o brinquedo." },
+      { speaker = "Tobin", text = "Lembro-me de ti, minha irmã." },
+    },
+  },
+
+  parteira = {
+    knock = {
+      { speaker = "A Parteira", text = "Chamaram-me culpada antes de ouvir." },
+      { speaker = "A Parteira", text = "A minha porta fechou-se para sempre." },
+    },
+    correct = {
+      { speaker = "A Parteira", text = "A carta diz quando a febre começou." },
+      { speaker = "A Parteira", text = "Cheguei tarde. Não causei a morte." },
+      { speaker = "A Parteira", text = "O meu nome pode descansar." },
+    },
+    wrong = {
+      { speaker = "A Parteira", text = "Ainda repetes a mentira da vila." },
+      { speaker = "A Parteira", text = "Uma vela apaga-se. A culpa fica." },
+    },
+  },
+
+  crianca = {
+    knock = {
+      { speaker = "A Criança", text = "Ninguém guardou o meu nome." },
+      { speaker = "A Criança", text = "A mata ficou maior que a vila." },
+    },
+    correct = {
+      { speaker = "A Criança", text = "Tobin recebeu o meu brinquedo." },
+      { speaker = "A Criança", text = "Alguém voltou a lembrar-se de mim." },
+    },
+    wrong = {
+      { speaker = "A Criança", text = "Não basta dizer que me viste." },
+      { speaker = "A Criança", text = "Uma vela apaga-se. O meu nome some." },
+    },
+  },
+
+  ferreiro = {
+    knock = {
+      { speaker = "O Ferreiro", text = "Roubaram-me até o som do fogo." },
+      { speaker = "O Ferreiro", text = "Devolve o que saiu da minha mão." },
+    },
+    correct = {
+      { speaker = "O Ferreiro", text = "Reconheço cada marca no cabo." },
+      { speaker = "O Ferreiro", text = "O martelo voltou ao seu dono." },
+    },
+    wrong = {
+      { speaker = "O Ferreiro", text = "Esse ferro não é o meu." },
+      { speaker = "O Ferreiro", text = "Uma vela apaga-se. A dívida aquece." },
+    },
+  },
+
+  padre = {
+    knock = {
+      { speaker = "O Padre", text = "Três provas. Uma voz. Nenhuma fuga." },
+      { speaker = "O Padre", text = "Confessa na praça o que a vila fez." },
+    },
+    correct = {
+      { speaker = "O Padre", text = "O rio, a carta e o altar falaram." },
+      { speaker = "O Padre", text = "Disseste a verdade em voz alta." },
+      { speaker = "O Padre", text = "O segredo já não me prende." },
+    },
+    wrong = {
+      { speaker = "O Padre", text = "Falta uma prova na tua confissão." },
+      { speaker = "O Padre", text = "Uma vela apaga-se. O segredo fica." },
+    },
+  },
+
+  viuva = {
+    knock = {
+      { speaker = "A Viúva", text = "Deram o meu marido ao poço." },
+      { speaker = "A Viúva", text = "Nem o nome deixaram na pedra." },
+    },
+    correct = {
+      { speaker = "A Viúva", text = "Elias. O nome voltou à pedra." },
+      { speaker = "A Viúva", text = "Agora a vila sabe quem perdeu." },
+    },
+    wrong = {
+      { speaker = "A Viúva", text = "Esse não é o nome dele." },
+      { speaker = "A Viúva", text = "Uma vela apaga-se. O poço espera." },
+    },
+  },
+
+  fundador = {
+    knock = {
+      { speaker = "O Fundador", text = "A tua casa nasceu da minha dívida." },
+      { speaker = "O Fundador", text = "Vem ao poço ver o preço." },
+    },
+    correct = {
+      { speaker = "O Fundador", text = "Agora conheces o primeiro nome." },
+      { speaker = "O Fundador", text = "Paga, foge ou quebra o pacto." },
+      { speaker = "O Fundador", text = "A escolha também será tua culpa." },
+    },
+    wrong = {
+      { speaker = "O Fundador", text = "Ainda não leste a origem." },
+      { speaker = "O Fundador", text = "Uma vela apaga-se. A dívida vive." },
+    },
+  },
 }
