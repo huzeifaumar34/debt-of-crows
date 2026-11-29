@@ -15,7 +15,7 @@ jobs:
       - name: Empacotar .love
         run: |
           cd game
-          zip -9 -r ../game.love . -x ".git/*" ".github/*" "*.md"
+          zip -9 -r ../game.love . -x ".git/*" ".github/*" "*.md" "android/*" "tools/*"
 
       - uses: actions/checkout@v4
         with:
@@ -44,6 +44,17 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('love-android/**/*.gradle*', 'love-android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
+
+      - name: Nome, identificador e icone do app
+        run: |
+          cd love-android
+          sed -i 's/^app.name_byte_array=/#app.name_byte_array=/' gradle.properties
+          sed -i 's/^#app.name=.*/app.name=Debt of Crows/' gradle.properties
+          sed -i 's/^app.application_id=.*/app.application_id=com.huzeifa.debtofcrows/' gradle.properties
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp ../game/android/icons/$d.png app/src/main/res/drawable-$d/love.png
+          done
+          grep -nE "^app\.(name|application_id)" gradle.properties
 
       - name: Forcar orientacao horizontal
         run: |
