@@ -9,6 +9,7 @@ local scene = require("src.core.scene")
 local dialogue = require("src.scenes.dialogue")
 local diary = require("src.scenes.diary")
 local dialogues = require("data.dialogues")
+local interact = require("src.systems.interact")
 
 local M = {}
 local T = map.TILE
@@ -16,6 +17,7 @@ local p = { x = 0, y = 0, w = 10, h = 10, speed = 70 }
 local cur, objs
 local anim = { dir = 1, t = 0, frame = 1 } -- 1 baixo, 2 cima, 3 esquerda, 4 direita
 local diaryBtn = { x = 292, y = 4, w = 24, h = 24 }
+local dayBtn = { x = 0, y = 0, w = 56, h = 14 } -- so em modo DEBUG
 
 local function enterArea(name, tx, ty)
   cur = map.load(name)
@@ -26,10 +28,6 @@ local function enterArea(name, tx, ty)
 end
 
 function M.enter() enterArea("casa") end
-
-local function visible(o)
-  return not (o.kind == "pickup" and state.s.flags["got_" .. o.item])
-end
 
 local function overlaps(ax, ay, aw, ah, bx, by, bw, bh)
   return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
@@ -54,54 +52,54 @@ local function move(dx, dy)
   end
 end
 
-local function nearestObject()
+-- alvo interativo mais proximo: NPC ou tile especial
+local function nearestTarget()
   local cx, cy = p.x + p.w / 2, p.y + p.h / 2
-  local best, bestd = nil, 24
+  local best, bd = nil, 26
   for _, o in ipairs(objs) do
-    if visible(o) then
+    if o.kind == "npc" then
       local d = math.sqrt((cx - (o.tx * T + 8)) ^ 2 + (cy - (o.ty * T + 8)) ^ 2)
-      if d < bestd then best, bestd = o, d end
+      if d < bd then best, bd = { kind = "npc", o = o, tx = o.tx, ty = o.ty }, d end
     end
+  end
+  local t = interact.find(cur.name, function(tx, ty) return map.charAt(cur, tx, ty) end, cx, cy)
+  if t then
+    local d = math.sqrt((cx - (t.tx * T + 8)) ^ 2 + (cy - (t.ty * T + 8)) ^ 2)
+    if d < bd then best, bd = { kind = "tile", rule = t.rule, tx = t.tx, ty = t.ty }, d end
   end
   return best
 end
 
-local function interact(o)
-  if o.kind == "npc" then
-    local d = dialogues[o.id]
-    local lines
-    if d then
-      if state.hasClue("diario_moleiro") and d.after_clue_diario then
-        lines = d.after_clue_diario
-      elseif state.s.flags["talked_" .. o.id] and d["repeat"] then
-        lines = d["repeat"]
-      else
-        lines = d.first
-      end
-    end
-    lines = lines or { { speaker = o.name or o.id, text = "..." } }
+local function use(target)
+  if target.kind == "npc" then
+    local o = target.o
+    local lines = interact.npcLines(o.id, dialogues)
     state.s.flags["talked_" .. o.id] = true
     dialogue.start(lines)
-  elseif o.kind == "pickup" then
-    state.s.flags["got_" .. o.item] = true
-    state.addItem(o.item, o.name, o.icon)
-    if o.clue then state.addClue(o.clue, o.text) end
-    dialogue.start(o.say or { { speaker = "Elda", text = "Peguei: " .. o.name .. "." } })
+  else
+    dialogue.start(interact.useRule(target.rule))
   end
+end
+
+local function inRect(t, r)
+  return t.x >= r.x and t.x <= r.x + r.w and t.y >= r.y and t.y <= r.y + r.h
 end
 
 function M.update(dt)
   local tap = input.takeTap()
   local act = input.takeAction()
 
-  if tap and tap.x >= diaryBtn.x and tap.x <= diaryBtn.x + diaryBtn.w
-     and tap.y >= diaryBtn.y and tap.y <= diaryBtn.y + diaryBtn.h then
+  if tap and inRect(tap, diaryBtn) then
     scene.push(diary)
     return
   end
+  if tap and state.DEBUG and inRect(tap, dayBtn) then
+    state.s.day = state.s.day % 7 + 1
+    return
+  end
   if act then
-    local o = nearestObject()
-    if o then interact(o); return end
+    local target = nearestTarget()
+    if target then use(target); return end
   end
 
   local ax, ay = input.axis()
@@ -130,12 +128,10 @@ function M.draw()
   camera.apply()
   map.draw(cur, camera.x, camera.y, screen.w, screen.h)
 
-  -- desenhar por ordem de profundidade (pes mais abaixo ficam por cima)
+  -- NPCs e jogador por ordem de profundidade (pes mais abaixo ficam por cima)
   local list = {}
   for _, o in ipairs(objs) do
-    if visible(o) then
-      list[#list + 1] = { y = o.ty * T + T, o = o }
-    end
+    if o.kind == "npc" then list[#list + 1] = { y = o.ty * T + T, o = o } end
   end
   list[#list + 1] = { y = p.y + p.h, player = true }
   table.sort(list, function(a, b) return a.y < b.y end)
@@ -153,21 +149,16 @@ function M.draw()
       end
     else
       local o = e.o
-      if o.kind == "npc" then
-        local img = assets.image(o.sprite or ("npc_" .. o.id))
-        if img then lg.draw(img, o.tx * T, o.ty * T + T - 24) end
-      elseif o.kind == "pickup" then
-        local img = o.icon and assets.image(o.icon)
-        if img then lg.draw(img, o.tx * T, o.ty * T) end
-      end
+      local img = assets.image(o.sprite or ("npc_" .. o.id))
+      if img then lg.draw(img, o.tx * T, o.ty * T + T - 24) end
     end
   end
 
-  -- marcador sobre o objeto ao alcance
-  local near = nearestObject()
+  -- marcador sobre o alvo ao alcance
+  local near = nearestTarget()
   if near then
     lg.setColor(0.88, 0.25, 0.25)
-    lg.circle("fill", near.tx * T + 8, near.ty * T - (near.kind == "npc" and 22 or 4), 2)
+    lg.circle("fill", near.tx * T + 8, near.ty * T - (near.kind == "npc" and 22 or 3), 2)
   end
   camera.reset()
 
@@ -193,7 +184,7 @@ function M.draw()
 
   lg.setFont(assets.font(8))
   lg.setColor(0.72, 0.72, 0.75)
-  lg.print("Dia " .. state.s.day, 6, 4)
+  lg.print("Dia " .. state.s.day .. (state.DEBUG and " *" or ""), 6, 4)
   for i = 1, state.s.candles do
     lg.setColor(0.88, 0.25, 0.25)
     lg.rectangle("fill", 6 + (i - 1) * 6, 16, 3, 6)

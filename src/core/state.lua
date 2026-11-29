@@ -13,6 +13,7 @@ function M.new()
 end
 
 M.s = M.new()
+M.DEBUG = true -- toque em "Dia N" avanca o dia (testes ate existir o ciclo de dia)
 
 function M.reset() M.s = M.new() end
 
@@ -25,6 +26,13 @@ function M.addItem(id, name, icon)
   if not M.hasItem(id) then
     M.s.inventory[#M.s.inventory + 1] = { id = id, name = name, icon = icon }
   end
+end
+
+function M.removeItem(id)
+  for i, it in ipairs(M.s.inventory) do
+    if it.id == id then table.remove(M.s.inventory, i); return true end
+  end
+  return false
 end
 
 function M.hasClue(id)
