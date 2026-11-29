@@ -36,11 +36,11 @@ return {
     first = {
       { speaker = "Nell", text = "A vila precisava de uma culpada." },
       { speaker = "Elda", text = "E a Parteira serviu-lhes." },
-      { speaker = "Nell", text = "Há uma carta na casa vazia." },
+      { speaker = "Nell", text = "A casa vazia guarda uma verdade que ninguém quis ouvir." },
     },
     ["repeat"] = {
       { speaker = "Nell", text = "Ainda ouço a porta a fechar-se." },
-      { speaker = "Nell", text = "A carta não foi queimada." },
+      { speaker = "Nell", text = "Aquela casa ainda guarda o que a vila calou." },
     },
     after_clue_carta_parteira = {
       { speaker = "Nell", text = "A febre chegou antes dela." },
@@ -62,7 +62,7 @@ return {
     after_clue_brinquedo_crianca = {
       { speaker = "Tobin", text = "Fui eu que a deixei na mata." },
       { speaker = "Tobin", text = "A fome não me absolve." },
-      { speaker = "Elda", text = "Diz o nome dela. Guarda o brinquedo." },
+      { speaker = "Elda", text = "A lembrança fica. O brinquedo já seguiu." },
       { speaker = "Tobin", text = "Lembro-me de ti, minha irmã." },
     },
   },
@@ -117,6 +117,7 @@ return {
     knock = {
       { speaker = "O Padre", text = "Três provas. Uma voz. Nenhuma fuga." },
       { speaker = "O Padre", text = "Confessa na praça o que a vila fez." },
+      { speaker = "O Padre", text = "Junto ao poço da Praça, diante de todos." },
     },
     correct = {
       { speaker = "O Padre", text = "O rio, a carta e o altar falaram." },
@@ -157,6 +158,21 @@ return {
     wrong = {
       { speaker = "O Fundador", text = "Ainda não leste a origem." },
       { speaker = "O Fundador", text = "Uma vela apaga-se. A dívida vive." },
+    },
+    final_pay = {
+      { speaker = "O Fundador", text = "Pagaste cada dívida. Os corvos podem partir." },
+      { speaker = "O Fundador", text = "Mas Hollowmere não sobrevive ao preço que cobrou." },
+      { speaker = "O Fundador", text = "O silêncio será a última testemunha." },
+    },
+    final_flee = {
+      { speaker = "O Fundador", text = "A estrada abre-se, mas não te oferece liberdade." },
+      { speaker = "O Fundador", text = "Levas a dívida no teu nome." },
+      { speaker = "O Fundador", text = "Hollowmere seguirá onde fores." },
+    },
+    final_break = {
+      { speaker = "O Fundador", text = "As páginas não te protegem daquilo que acordam." },
+      { speaker = "O Fundador", text = "Queima o pacto, e a última dívida terá asas." },
+      { speaker = "O Fundador", text = "O oitavo corvo usará a tua voz." },
     },
   },
 }
