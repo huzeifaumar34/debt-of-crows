@@ -181,23 +181,43 @@ function M.draw()
     lg.circle("fill", j.ox + j.x * j.radius, j.oy + j.y * j.radius, 8)
   end
   local a = input.action
-  lg.setColor(0.6, 0.1, 0.1, a.down and 0.9 or 0.45)
-  lg.circle("fill", a.x, a.y, a.r)
+  local abtn = assets.image("ui_btn_acao")
+  lg.setColor(1, 1, 1, a.down and 1 or 0.6)
+  if abtn then
+    lg.draw(abtn, a.x - 18, a.y - 18)
+  else
+    lg.setColor(0.6, 0.1, 0.1, a.down and 0.9 or 0.45)
+    lg.circle("fill", a.x, a.y, a.r)
+  end
 
-  lg.setColor(0.04, 0.04, 0.05, 0.8)
-  lg.rectangle("fill", diaryBtn.x, diaryBtn.y, diaryBtn.w, diaryBtn.h)
-  lg.setColor(0.48, 0.48, 0.52)
-  lg.rectangle("line", diaryBtn.x + 0.5, diaryBtn.y + 0.5, diaryBtn.w - 1, diaryBtn.h - 1)
-  local ic = assets.image("item_diario")
-  lg.setColor(1, 1, 1)
-  if ic then lg.draw(ic, diaryBtn.x + 4, diaryBtn.y + 4) end
+  local dbtn = assets.image("ui_btn_diario")
+  if dbtn then
+    lg.setColor(1, 1, 1)
+    lg.draw(dbtn, diaryBtn.x, diaryBtn.y)
+  else
+    lg.setColor(0.04, 0.04, 0.05, 0.8)
+    lg.rectangle("fill", diaryBtn.x, diaryBtn.y, diaryBtn.w, diaryBtn.h)
+    lg.setColor(0.48, 0.48, 0.52)
+    lg.rectangle("line", diaryBtn.x + 0.5, diaryBtn.y + 0.5, diaryBtn.w - 1, diaryBtn.h - 1)
+    local ic = assets.image("item_diario")
+    lg.setColor(1, 1, 1)
+    if ic then lg.draw(ic, diaryBtn.x + 4, diaryBtn.y + 4) end
+  end
 
   lg.setFont(assets.font(8))
   lg.setColor(0.72, 0.72, 0.75)
   lg.print("Dia " .. state.s.day .. " - " .. state.periodName() .. (state.DEBUG and " *" or ""), 6, 4)
-  for i = 1, state.s.candles do
-    lg.setColor(0.88, 0.25, 0.25)
-    lg.rectangle("fill", 6 + (i - 1) * 6, 16, 3, 6)
+  local vimg = assets.image("ui_vela")
+  for i = 1, 3 do
+    local lit = i <= state.s.candles
+    local q = vimg and assets.quad("ui_vela", lit and 1 or 2, 1, 16, 16)
+    if vimg and q then
+      lg.setColor(1, 1, 1)
+      lg.draw(vimg, q, 4 + (i - 1) * 14, 14)
+    else
+      lg.setColor(lit and 0.88 or 0.25, lit and 0.25 or 0.25, lit and 0.25 or 0.28)
+      lg.rectangle("fill", 6 + (i - 1) * 6, 16, 3, 6)
+    end
   end
 end
 
