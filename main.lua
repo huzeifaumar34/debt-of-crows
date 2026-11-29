@@ -27,6 +27,8 @@ function love.mousereleased(x, y, b, istouch)
   if not istouch then input.released("mouse", x, y) end
 end
 
+function love.keypressed(k) input.key(k) end
+
 function love.update(dt) scene.update(dt) end
 
 function love.draw()

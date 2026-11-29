@@ -29,4 +29,13 @@ function M.quad(name, col, row, tw, th)
   return quads[key] or nil
 end
 
+local fonts = {}
+function M.font(size)
+  if not fonts[size] then
+    fonts[size] = love.graphics.newFont(size)
+    fonts[size]:setFilter("nearest", "nearest")
+  end
+  return fonts[size]
+end
+
 return M

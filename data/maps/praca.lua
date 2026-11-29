@@ -26,5 +26,10 @@ return {
     ["C"] = { solid = false, color = { 0.45, 0.1, 0.1 }, tile = { "tiles_praca", 3 }, door = { to = "casa", tx = 9, ty = 9 } },
   },
   spawn = { tx = 19, ty = 12 },
+  objects = {
+    { kind = "npc", id = "aldous", name = "Aldous", tx = 22, ty = 12 },
+    { kind = "npc", id = "nell", name = "Nell", tx = 12, ty = 16 },
+    { kind = "npc", id = "tobin", name = "Tobin", tx = 30, ty = 18 },
+  },
   tiles = rows,
 }

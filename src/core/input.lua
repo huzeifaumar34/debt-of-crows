@@ -11,8 +11,20 @@ local function hitAction(gx, gy)
   return (gx - a.x) ^ 2 + (gy - a.y) ^ 2 <= (a.r + 6) ^ 2
 end
 
+M.tap = nil
+
+function M.takeTap() local t = M.tap; M.tap = nil; return t end
+function M.takeAction() local h = M.action.hit; M.action.hit = false; return h end
+function M.flush() M.tap = nil; M.action.hit = false end
+
+function M.key(k)
+  if k == "space" or k == "return" or k == "e" then M.action.hit = true end
+  if k == "tab" or k == "d" then M.tap = { x = 300, y = 12 } end
+end
+
 function M.pressed(id, x, y)
   local gx, gy = screen.toGame(x, y)
+  M.tap = { x = gx, y = gy }
   if hitAction(gx, gy) and not M.action.id then
     M.action.id, M.action.down, M.action.hit = id, true, true
   elseif gx < screen.w / 2 and not M.joy.id then
