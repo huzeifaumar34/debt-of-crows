@@ -4,11 +4,11 @@ love.graphics.setDefaultFilter("nearest", "nearest")
 local screen = require("src.core.screen")
 local input = require("src.core.input")
 local scene = require("src.core.scene")
-local day = require("src.scenes.day")
+local menu = require("src.scenes.menu")
 
 function love.load()
   screen.init(320, 180)
-  scene.push(day)
+  scene.push(menu)
 end
 
 function love.resize(w, h) screen.resize(w, h) end

@@ -28,6 +28,22 @@ function M.addItem(id, name, icon)
   end
 end
 
+M.PERIODS = { "Manha", "Meio-dia", "Tarde", "Entardecer" }
+
+-- gasta um periodo; devolve true se o dia acabou (anoitece)
+function M.spendPeriod()
+  M.s.period = M.s.period + 1
+  return M.s.period > #M.PERIODS
+end
+
+function M.periodName() return M.PERIODS[math.min(M.s.period, #M.PERIODS)] end
+
+-- novo dia: manha, mesmas velas que tem (as velas so repoem ao reiniciar o dia)
+function M.nextDay()
+  M.s.day = M.s.day + 1
+  M.s.period = 1
+end
+
 function M.removeItem(id)
   for i, it in ipairs(M.s.inventory) do
     if it.id == id then table.remove(M.s.inventory, i); return true end

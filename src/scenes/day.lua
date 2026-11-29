@@ -17,7 +17,7 @@ local p = { x = 0, y = 0, w = 10, h = 10, speed = 70 }
 local cur, objs
 local anim = { dir = 1, t = 0, frame = 1 } -- 1 baixo, 2 cima, 3 esquerda, 4 direita
 local diaryBtn = { x = 292, y = 4, w = 24, h = 24 }
-local dayBtn = { x = 0, y = 0, w = 56, h = 14 } -- so em modo DEBUG
+local dayBtn = { x = 0, y = 0, w = 90, h = 14 } -- so em modo DEBUG
 
 local function enterArea(name, tx, ty)
   cur = map.load(name)
@@ -27,7 +27,10 @@ local function enterArea(name, tx, ty)
   p.x, p.y = tx * T + (T - p.w) / 2, ty * T + (T - p.h) / 2
 end
 
-function M.enter() enterArea("casa") end
+function M.enter()
+  state.s.period = state.s.period or 1
+  enterArea("casa")
+end
 
 local function overlaps(ax, ay, aw, ah, bx, by, bw, bh)
   return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
@@ -95,6 +98,7 @@ function M.update(dt)
   end
   if tap and state.DEBUG and inRect(tap, dayBtn) then
     state.s.day = state.s.day % 7 + 1
+    state.s.period = 1
     return
   end
   if act then
@@ -118,7 +122,13 @@ function M.update(dt)
   local tx = math.floor((p.x + p.w / 2) / T)
   local ty = math.floor((p.y + p.h / 2) / T)
   local l = cur.data.legend[map.charAt(cur, tx, ty)]
-  if l and l.door then enterArea(l.door.to, l.door.tx, l.door.ty) end
+  if l and l.door then
+    if state.spendPeriod() then
+      scene.switch(require("src.scenes.night"))
+      return
+    end
+    enterArea(l.door.to, l.door.tx, l.door.ty)
+  end
 
   camera.follow(p.x + p.w / 2, p.y + p.h / 2, cur.pxW, cur.pxH, screen.w, screen.h)
 end
@@ -184,7 +194,7 @@ function M.draw()
 
   lg.setFont(assets.font(8))
   lg.setColor(0.72, 0.72, 0.75)
-  lg.print("Dia " .. state.s.day .. (state.DEBUG and " *" or ""), 6, 4)
+  lg.print("Dia " .. state.s.day .. " - " .. state.periodName() .. (state.DEBUG and " *" or ""), 6, 4)
   for i = 1, state.s.candles do
     lg.setColor(0.88, 0.25, 0.25)
     lg.rectangle("fill", 6 + (i - 1) * 6, 16, 3, 6)
